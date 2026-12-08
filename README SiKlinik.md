@@ -6,7 +6,7 @@ Aplikasi web administrasi klinik untuk Mini Project mata kuliah **Basis Data Lan
 
 | Nama Anggota | Nim |
 |---|---|
-| Izzatus Shofwa Ar Rafei | 25091397039 |
+| Izzatus Shofwa Ar Rafei | 25091397038 |
 | Farhan Bagas Firmansyah | 25091397039 |
 | Khayla Qutsy Mauliddina | 25091397060 |
 
@@ -130,24 +130,6 @@ siklinik/
 ├── logout.php
 └── README.md
 ```
-
-## Persiapan dan Instalasi (XAMPP)
-
-1. Pastikan XAMPP sudah terpasang.
-2. Salin folder proyek `siklinik` ke direktori `C:\xampp\htdocs\`.
-3. Buka XAMPP Control Panel, lalu jalankan **Apache** dan **MySQL**.
-4. Buka phpMyAdmin melalui `http://localhost/phpmyadmin`.
-5. Import file `database/01_db_klinik_latihan.sql` terlebih dahulu. Skrip ini membuat database `db_klinik`, tiga tabel inti (`pasien`, `dokter`, dan `kunjungan`), serta data awal latihan.
-6. Setelah skrip pertama selesai, import `database/02_tambahan.sql`. Skrip ini membuat tabel pendukung `users` dan `log_perubahan_kunjungan`.
-7. Periksa pengaturan koneksi pada `config/app.php`, terutama `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASS`, dan `BASE_URL`. Sesuaikan dengan konfigurasi MySQL lokal.
-8. Pastikan ekstensi PHP `pdo_mysql` aktif.
-9. Buka aplikasi melalui `http://localhost/siklinik/login.php`.
-
-> **Peringatan:** file `01_db_klinik_latihan.sql` menjalankan `DROP DATABASE IF EXISTS db_klinik` sebelum membuat ulang database. Jika database `db_klinik` sudah berisi data yang ingin dipertahankan, lakukan ekspor/backup terlebih dahulu sebelum mengimpor skrip tersebut.
-
-## Konfigurasi Tanggal Acuan
-
-Mode demo menggunakan tanggal acuan **13 November 2026** (`2026-11-13`) agar hasil query sesuai dengan data latihan. Pengaturan berada di `config/app.php` melalui konstanta `DEMO_MODE` dan `TANGGAL_ACUAN`.
 
 ## Akun Demo
 
