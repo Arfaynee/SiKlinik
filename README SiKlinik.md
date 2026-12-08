@@ -4,11 +4,11 @@ Aplikasi web administrasi klinik untuk Mini Project mata kuliah **Basis Data Lan
 
 ## Identitas Kelompok
 
-| Nama Anggota | Panggilan |
+| Nama Anggota | Nim |
 |---|---|
-| Izzatus Shofwa Ar Rafei | Awa |
-| Farhan Bagas Firmansyah | Farhan |
-| Khayla Qutsy Mauliddina | Khayla |
+| Izzatus Shofwa Ar Rafei | 25091397039 |
+| Farhan Bagas Firmansyah | 25091397039 |
+| Khayla Qutsy Mauliddina | 25091397060 |
 
 **Program Studi:** Manajemen Informatika  
 **Fakultas:** Vokasi, Universitas Negeri Surabaya  
