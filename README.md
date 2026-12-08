@@ -1,59 +1,78 @@
-# SiKlinik – Sistem Informasi Klinik
+SiKlinik — Sistem Informasi Klinik
+Aplikasi web administrasi klinik untuk Mini Project mata kuliah Basis Data Lanjut, Studi Kasus 4. SiKlinik membantu pengelolaan data pasien, dokter, kunjungan, serta penyajian dashboard dan laporan klinik menggunakan basis data relasional.
+Identitas Kelompok
+Nama Anggota	Panggilan
+Izzatus Shofwa Ar Rafei	Awa
+Farhan Bagas Firmansyah	Farhan
+Khayla Qutsy Mauliddina	Khayla
 
-Aplikasi web skala kecil untuk Mini Project Basis Data Lanjut, Studi Kasus 4.
 
-## Teknologi
+Program Studi: Manajemen Informatika
+Fakultas: Vokasi, Universitas Negeri Surabaya
+Kelas: 2025B
+Mata Kuliah: Basis Data Lanjut
+Tahun: 2026
+Teknologi yang Digunakan
+- Backend: PHP Native 8.1 atau lebih baru.
+- Database: MySQL atau MariaDB.
+- Koneksi database: PDO MySQL dengan prepared statement.
+- Frontend: HTML, CSS, Bootstrap 5.3.3, dan JavaScript.
+- Grafik dashboard: Chart.js.
+- Server lokal: XAMPP (Apache dan MySQL).
+- Pengelolaan database: phpMyAdmin atau MySQL Workbench.
+Aplikasi menggunakan PHP Native modular berbasis router dan halaman. Proyek ini tidak menggunakan framework backend seperti Laravel dan tidak mengklaim menerapkan pola MVC secara penuh.
+Fitur Aplikasi
+Autentikasi dan Hak Akses
+- Login menggunakan username dan password.
+- Dua peran pengguna: Petugas Pendaftaran dan Kepala Klinik.
+- Pembatasan akses halaman berdasarkan peran.
+Dashboard
+- Ringkasan jumlah pasien, dokter, dan kunjungan.
+- Kinerja dokter berdasarkan periode bulan dan tahun (Soal 4c).
+- Komposisi pasien berdasarkan jenis kelamin (Soal 4f).
+- Lima diagnosis terbanyak (Soal 4g).
+- Informasi dokter yang belum pernah menangani kunjungan (Soal 4i).
+Pasien
+- Menampilkan, mencari, menambah, mengubah, dan menghapus data pasien sesuai aturan relasi.
+- Menghitung usia berdasarkan tanggal lahir dan tanggal acuan.
+- Filter pasien lansia berusia lebih dari 60 tahun (Soal 4d).
+- Menampilkan profil dan riwayat kunjungan pasien (Soal 4b).
+Dokter
+- Menampilkan daftar dokter dan filter spesialisasi (Soal 4a).
+- Pengelolaan data dokter oleh Kepala Klinik.
+- Menampilkan dokter yang menangani lebih dari dua pasien berbeda (Soal 4e).
+- Menampilkan dokter yang belum pernah menangani kunjungan (Soal 4i).
+Kunjungan
+- Registrasi kunjungan dengan memilih pasien dan dokter.
+- Pencatatan tanggal kunjungan, diagnosis, dan biaya.
+- Menampilkan serta mencetak bukti kunjungan.
+- Koreksi data kunjungan dengan pencatatan data lama, data baru, dan waktu koreksi.
+- Kunjungan tidak menyediakan fitur hapus; perubahan dilakukan melalui koreksi.
+Laporan
+- Rata-rata biaya kunjungan berdasarkan spesialisasi dokter (Soal 4h).
+- Pasien dengan lebih dari tiga kunjungan dalam tahun yang dipilih (Soal 4j).
+Pemetaan Soal SQL
+Kode	Kebutuhan	Konsep SQL	Halaman
+4a	Filter dokter berdasarkan spesialisasi	SELECT, WHERE	Dokter
+4b	Profil dan riwayat kunjungan pasien	JOIN, ORDER BY DESC	Detail Pasien
+4c	Jumlah kunjungan dan pendapatan dokter per bulan	COUNT, SUM, GROUP BY	Dashboard
+4d	Menghitung usia dan memfilter pasien lansia	TIMESTAMPDIFF, WHERE	Pasien
+4e	Dokter yang menangani lebih dari dua pasien berbeda	COUNT(DISTINCT), HAVING	Dokter
+4f	Komposisi pasien berdasarkan jenis kelamin	COUNT, GROUP BY	Dashboard
+4g	Lima diagnosis terbanyak	COUNT, GROUP BY, ORDER BY, LIMIT	Dashboard
+4h	Rata-rata biaya per spesialis	AVG, ROUND, GROUP BY	Laporan
+4i	Dokter yang belum pernah menangani kunjungan	LEFT JOIN, IS NULL	Dokter / Dashboard
+4j	Pasien dengan lebih dari tiga kunjungan per tahun	COUNT, SUM, GROUP BY, HAVING	Laporan
 
-- PHP Native 8.1+ (PDO)
-- MySQL/MariaDB (ekstensi PHP `pdo_mysql` harus aktif)
-- HTML, CSS, Bootstrap 5
-- Chart.js untuk grafik dashboard
 
-## Fitur
-
-- Login dua peran: Petugas Pendaftaran dan Kepala Klinik.
-- Dashboard: ringkasan, kinerja dokter per bulan (Soal 4c), komposisi pasien (4f), lima diagnosis terbanyak (4g), dokter tanpa kunjungan (4i).
-- Pasien: CRUD, pencarian, paginasi, usia dinamis dan filter lansia (4d).
-- Profil pasien: riwayat kunjungan terbaru (4b), ringkasan kunjungan dan biaya tahunan.
-- Dokter: CRUD, filter spesialis (4a), dokter dengan lebih dari dua pasien berbeda (4e), dokter belum pernah menangani kunjungan (4i).
-- Kunjungan: registrasi, pencarian, koreksi data dengan log waktu, dan cetak bukti kunjungan; kunjungan tidak menyediakan tombol hapus.
-- Laporan: rata-rata biaya per spesialis (4h) dan pasien rutin lebih dari tiga kunjungan per tahun (4j).
-
-## Persiapan dan instalasi (Laragon / XAMPP)
-
-1. Salin folder `siklinik` ke `C:\laragon\www\` (Laragon) atau `C:\xampp\htdocs\` (XAMPP).
-2. Jalankan Apache dan MySQL.
-3. Buka phpMyAdmin atau MySQL Workbench.
-4. Import `database/01_db_klinik_latihan.sql` terlebih dahulu. File ini membuat `db_klinik`, tiga tabel inti, dan data awal sesuai dokumen Latihan Query SQL Kasus 4.
-   - **Perhatian:** skrip ini menjalankan `DROP DATABASE IF EXISTS db_klinik`. Ekspor/backup database lama terlebih dahulu jika sudah memiliki database `db_klinik` yang ingin dipertahankan.
-5. Setelah itu, import `database/02_tambahan.sql`. Skrip ini hanya menambahkan tabel `users` dan `log_perubahan_kunjungan`; struktur tabel `pasien`, `dokter`, dan `kunjungan` tidak diubah.
-6. Periksa `config/app.php`:
-   - `BASE_URL` default `/siklinik`.
-   - `DB_HOST`, `DB_NAME`, `DB_USER`, dan `DB_PASS` disesuaikan dengan server lokal.
-   - `DEMO_MODE = true` menggunakan tanggal acuan `2026-11-13`, sesuai instruksi latihan. Untuk penggunaan produksi, ubah menjadi `false` agar aplikasi memakai tanggal hari ini.
-7. Buka `http://localhost/siklinik/login.php`.
-
-## Akun demo
-
-| Peran | Username | Password |
-|---|---|---|
-| Petugas Pendaftaran | `petugas` | `petugas123` |
-| Kepala Klinik | `kepala` | `kepala123` |
-
-Ganti akun dan password sebelum digunakan di luar lingkungan demo.
-
-## Pembagian akses
-
-- **Petugas:** melihat dashboard, mengelola pasien, melihat dokter, mengelola registrasi/koreksi kunjungan.
-- **Kepala Klinik:** melihat dashboard, pasien, dokter, kunjungan, mengelola master dokter, dan membuka laporan.
-
-## Struktur folder
-
-```text
+Seluruh query laporan ditulis secara eksplisit (raw SQL) dan tidak menggunakan subquery. Input yang berasal dari pengguna diproses menggunakan prepared statement PDO.
+Struktur Folder
 siklinik/
 ├── assets/
-│   ├── css/style.css
-│   └── js/app.js
+│   ├── css/
+│   │   └── style.css
+│   └── js/
+│       └── app.js
 ├── config/
 │   ├── app.php
 │   └── database.php
@@ -62,55 +81,77 @@ siklinik/
 │   ├── 02_tambahan.sql
 │   └── query_soal_4a_4j.sql
 ├── docs/
+│   ├── CATATAN_REDESIGN_UI.md
+│   ├── PANDUAN_QUERY_SQL_4A_4J.md
 │   ├── lembar_pengujian.md
 │   └── template_laporan.md
 ├── includes/
+│   ├── bootstrap.php
+│   ├── footer.php
+│   ├── functions.php
+│   └── header.php
 ├── pages/
+│   ├── dashboard.php
+│   ├── dokter.php
+│   ├── dokter-form.php
+│   ├── kunjungan.php
+│   ├── kunjungan-bukti.php
+│   ├── kunjungan-form.php
+│   ├── laporan.php
+│   ├── pasien.php
+│   ├── pasien-detail.php
+│   └── pasien-form.php
 ├── index.php
 ├── login.php
 ├── logout.php
 └── README.md
-```
+Persiapan dan Instalasi (XAMPP)
+1. Pastikan XAMPP sudah terpasang.
+2. Salin folder proyek siklinik ke direktori C:\xampp\htdocs\.
+3. Buka XAMPP Control Panel, lalu jalankan Apache dan MySQL.
+4. Buka phpMyAdmin melalui http://localhost/phpmyadmin.
+5. Import file database/01_db_klinik_latihan.sql terlebih dahulu. Skrip ini membuat database db_klinik, tiga tabel inti (pasien, dokter, dan kunjungan), serta data awal latihan.
+6. Setelah skrip pertama selesai, import database/02_tambahan.sql. Skrip ini membuat tabel pendukung users dan log_perubahan_kunjungan.
+7. Periksa pengaturan koneksi pada config/app.php, terutama DB_HOST, DB_NAME, DB_USER, DB_PASS, dan BASE_URL. Sesuaikan dengan konfigurasi MySQL lokal.
+8. Pastikan ekstensi PHP pdo_mysql aktif.
+9. Buka aplikasi melalui http://localhost/siklinik/login.php.
+Peringatan: file 01_db_klinik_latihan.sql menjalankan DROP DATABASE IF EXISTS db_klinik sebelum membuat ulang database. Jika database db_klinik sudah berisi data yang ingin dipertahankan, lakukan ekspor/backup terlebih dahulu sebelum mengimpor skrip tersebut.
 
-## Prinsip implementasi
+Konfigurasi Tanggal Acuan
+Mode demo menggunakan tanggal acuan 13 November 2026 (2026-11-13) agar hasil query sesuai dengan data latihan. Pengaturan berada di config/app.php melalui konstanta DEMO_MODE dan TANGGAL_ACUAN.
+Akun Demo
+Peran	Username	Password
+Petugas Pendaftaran	petugas	petugas123
+Kepala Klinik	kepala	kepala123
 
-- Database inti mengikuti skrip latihan SQL Kasus 4: `pasien`, `dokter`, dan `kunjungan`.
-- Usia dihitung dengan `TIMESTAMPDIFF` berdasarkan tanggal acuan; kolom usia tidak ditambahkan ke tabel.
-- Biaya kunjungan harus lebih dari 0 dan tanggal kunjungan tidak boleh melewati tanggal acuan.
-- Kunjungan tidak dihapus. Koreksi menggunakan `UPDATE` dan mencatat data lama, data baru, pengguna, serta waktu koreksi di tabel tambahan.
-- Laporan menggunakan pemilih bulan/tahun.
-- Query soal ditulis sebagai SQL eksplisit (raw query), tidak menggunakan subquery. Input pengguna memakai prepared statement PDO.
-- Operasi koreksi kunjungan dan pencatatan log dilakukan dalam satu transaksi.
-- Daftar memakai pencarian dan paginasi 10 baris per halaman.
-- Penghapusan pasien/dokter yang masih direferensikan akan ditolak dengan pesan yang ramah.
 
-## Catatan pengumpulan
+Akun tersebut hanya untuk demonstrasi lokal. Ganti password dan konfigurasi database sebelum aplikasi digunakan di lingkungan selain demo.
+Pembagian Hak Akses
+- Petugas Pendaftaran: mengakses dashboard, mengelola data pasien, melihat data dokter, melakukan registrasi dan koreksi kunjungan, serta melihat bukti kunjungan.
+- Kepala Klinik: mengakses dashboard, melihat data pasien dan kunjungan, mengelola data dokter, serta membuka halaman laporan.
+Aturan Bisnis dan Keamanan
+- Usia pasien dihitung dari tgl_lahir berdasarkan tanggal acuan, bukan disimpan sebagai kolom usia.
+- Biaya kunjungan wajib lebih besar dari nol.
+- Tanggal kunjungan tidak boleh melewati tanggal acuan.
+- Data kunjungan tidak dihapus. Koreksi dilakukan dengan UPDATE dan dicatat pada log_perubahan_kunjungan.
+- Pembaruan kunjungan dan penyimpanan log koreksi dilakukan dalam satu transaksi.
+- Penghapusan pasien atau dokter yang masih memiliki data kunjungan terkait ditangani melalui pemeriksaan relasi/foreign key dan pesan kesalahan yang ramah.
+- Query dengan input pengguna menggunakan prepared statement PDO.
+- Password disimpan dalam bentuk hash dan diverifikasi saat login.
+- Akses halaman dan aksi tertentu dibatasi berdasarkan peran pengguna.
+- Formulir POST menggunakan token CSRF dan keluaran teks di-encode untuk mengurangi risiko XSS.
+Pengujian
+Berdasarkan pengujian pada data awal latihan, fitur query Soal 4a sampai 4j telah diperiksa melalui aplikasi dan hasilnya sesuai dengan hasil acuan. Pengujian tambahan mencakup validasi biaya, batas tanggal, koreksi kunjungan dan log perubahan, serta fungsi pengelolaan data pasien dan dokter.
 
-Sesuai dokumen Mini Project Basis Data Lanjut, luaran yang perlu disiapkan kelompok:
-
-1. Tautan repositori Git berisi kode sumber dan README.
-2. Berkas SQL untuk skema/data awal dan objek tambahan.
-3. Laporan PDF berisi deskripsi sistem, daftar query per fitur beserta kode soal, screenshot setiap halaman, dan lembar pengujian.
-4. Video demo 5–10 menit yang memperlihatkan seluruh fitur.
-
-Setiap anggota kelompok perlu memiliki commit di repositori (minimal satu commit per anggota per minggu sesuai ketentuan umum).
-
-## Pembaruan UI/UX Burgundy
-
-Antarmuka menggunakan layout dashboard baru: sidebar navigasi vertikal, topbar informasi pengguna, panel ringkasan klinik, kartu metrik, panel analitik, dan akses cepat. Tampilan responsif untuk layar desktop dan ponsel. Pembaruan ini hanya mengubah lapisan presentasi; struktur database, query Soal 4a–4j, dan aturan bisnis tetap dipertahankan.
-
-## Catatan UI/UX
-
-Versi desain terbaru menggunakan layout dashboard terinspirasi healthcare CRM: sidebar burgundy/mauve, topbar pencarian dan profil, hero pelayanan, kartu statistik ringkas, tiga kolom analitik, tabel kinerja dokter, daftar diagnosis, kunjungan terbaru, panel dokter belum menangani, akses cepat, dan ringkasan tahunan. Lihat `docs/CATATAN_REDESIGN_UI.md`.
-
-## Perubahan filter daftar (versi 3 Desember 2026)
-
-- Filter spesialis dokter diterapkan otomatis saat dropdown berubah.
-- Daftar kunjungan menerapkan pencarian otomatis setelah pengguna berhenti mengetik sejenak.
-- Filter bulan kunjungan diterapkan langsung saat bulan dipilih.
-- Tombol Cari dan Reset pada daftar kunjungan dihilangkan.
-- Posisi scroll dipertahankan tanpa animasi smooth saat halaman memuat ulang setelah filter.
-- Filter bulan menggunakan rentang tanggal awal bulan hingga awal bulan berikutnya.
-
-Catatan data demo: data awal latihan tidak memiliki transaksi pada Januari 2026. Karena itu, memilih Januari 2026 seharusnya menampilkan 0 kunjungan (bukan semua transaksi). Oktober 2026 memiliki 5 kunjungan dan November 2026 memiliki 4 kunjungan.
-Filter bulan pada halaman Kunjungan menggunakan dropdown Bulan dan Tahun. Tahun awal mengikuti TANGGAL_ACUAN; setelah bulan dipilih, daftar diperbarui otomatis.
+Untuk hasil rinci, lihat docs/lembar_pengujian.md dan laporan Mini Project SiKlinik.
+Berkas Pendukung
+- database/01_db_klinik_latihan.sql — skema dan data awal tiga tabel inti.
+- database/02_tambahan.sql — tabel tambahan untuk akun pengguna dan log koreksi.
+- database/query_soal_4a_4j.sql — query untuk Soal 4a–4j.
+- docs/PANDUAN_QUERY_SQL_4A_4J.md — panduan query SQL.
+- docs/lembar_pengujian.md — lembar pengujian fitur.
+- docs/template_laporan.md — kerangka dokumentasi laporan.
+Batasan
+SiKlinik merupakan prototipe pembelajaran yang dijalankan pada lingkungan lokal. Aplikasi ini bukan sistem rekam medis siap produksi. Integrasi pembayaran, BPJS, laboratorium, resep elektronik, deployment HTTPS, dan audit keamanan menyeluruh berada di luar ruang lingkup mini proyek.
+SiKlinik — Mini Project Basis Data Lanjut, Kelas 2025B
+Program Studi Manajemen Informatika, Fakultas Vokasi, Universitas Negeri Surabaya · 2026
