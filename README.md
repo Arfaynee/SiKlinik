@@ -18,7 +18,6 @@ Program Studi Manajemen Informatika, Fakultas Vokasi, Universitas Negeri Surabay
 ## Tautan
 
 - Video demo: https://youtu.be/Q5sRI7xU90A
-- Lembar pengujian: [`docs/lembar_pengujian.md`](docs/lembar_pengujian.md)
 - Template laporan: [`docs/template_laporan.md`](docs/template_laporan.md)
 
 ## Teknologi
@@ -37,20 +36,6 @@ Program Studi Manajemen Informatika, Fakultas Vokasi, Universitas Negeri Surabay
 - Dokter: CRUD, filter spesialis (4a), dokter dengan lebih dari dua pasien berbeda (4e), dokter belum pernah menangani kunjungan (4i).
 - Kunjungan: registrasi, pencarian, koreksi data dengan log waktu, dan cetak bukti kunjungan; kunjungan tidak menyediakan tombol hapus.
 - Laporan: rata-rata biaya per spesialis (4h) dan pasien rutin lebih dari tiga kunjungan per tahun (4j).
-
-## Persiapan dan instalasi (Laragon / XAMPP)
-
-1. Salin folder `siklinik` ke `C:\laragon\www\` (Laragon) atau `C:\xampp\htdocs\` (XAMPP).
-2. Jalankan Apache dan MySQL.
-3. Buka phpMyAdmin atau MySQL Workbench.
-4. Import `database/01_db_klinik_latihan.sql` terlebih dahulu. File ini membuat `db_klinik`, tiga tabel inti, dan data awal sesuai dokumen Latihan Query SQL Kasus 4.
-   - **Perhatian:** skrip ini menjalankan `DROP DATABASE IF EXISTS db_klinik`. Ekspor/backup database lama terlebih dahulu jika sudah memiliki database `db_klinik` yang ingin dipertahankan.
-5. Setelah itu, import `database/02_tambahan.sql`. Skrip ini hanya menambahkan tabel `users` dan `log_perubahan_kunjungan`; struktur tabel `pasien`, `dokter`, dan `kunjungan` tidak diubah.
-6. Periksa `config/app.php`:
-   - `BASE_URL` default `/siklinik`.
-   - `DB_HOST`, `DB_NAME`, `DB_USER`, dan `DB_PASS` disesuaikan dengan server lokal.
-   - `DEMO_MODE = true` menggunakan tanggal acuan `2026-11-13`, sesuai instruksi latihan. Untuk penggunaan produksi, ubah menjadi `false` agar aplikasi memakai tanggal hari ini.
-7. Buka `http://localhost/siklinik/login.php`.
 
 ## Akun demo
 
@@ -105,21 +90,6 @@ siklinik/
 - Operasi koreksi kunjungan dan pencatatan log dilakukan dalam satu transaksi.
 - Daftar memakai pencarian dan paginasi 10 baris per halaman.
 - Penghapusan pasien/dokter yang masih direferensikan akan ditolak dengan pesan yang ramah.
-
-## Catatan pengumpulan
-
-Sesuai dokumen Mini Project Basis Data Lanjut, luaran yang perlu disiapkan kelompok:
-
-1. Tautan repositori Git berisi kode sumber dan README.
-2. Berkas SQL untuk skema/data awal dan objek tambahan.
-3. Laporan PDF berisi deskripsi sistem, daftar query per fitur beserta kode soal, screenshot setiap halaman, dan lembar pengujian.
-4. Video demo 5–10 menit yang memperlihatkan seluruh fitur.
-
-Setiap anggota kelompok perlu memiliki commit di repositori (minimal satu commit per anggota per minggu sesuai ketentuan umum).
-
-## Pembaruan UI/UX Burgundy
-
-Antarmuka menggunakan layout dashboard baru: sidebar navigasi vertikal, topbar informasi pengguna, panel ringkasan klinik, kartu metrik, panel analitik, dan akses cepat. Tampilan responsif untuk layar desktop dan ponsel. Pembaruan ini hanya mengubah lapisan presentasi; struktur database, query Soal 4a–4j, dan aturan bisnis tetap dipertahankan.
 
 ## Catatan UI/UX
 
