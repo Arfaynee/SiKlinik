@@ -106,12 +106,3 @@ Versi desain terbaru menggunakan layout dashboard terinspirasi healthcare CRM: s
 
 Catatan data demo: data awal latihan tidak memiliki transaksi pada Januari 2026. Karena itu, memilih Januari 2026 seharusnya menampilkan 0 kunjungan (bukan semua transaksi). Oktober 2026 memiliki 5 kunjungan dan November 2026 memiliki 4 kunjungan.
 Filter bulan pada halaman Kunjungan menggunakan dropdown Bulan dan Tahun. Tahun awal mengikuti TANGGAL_ACUAN; setelah bulan dipilih, daftar diperbarui otomatis.
-
-## Daftar periksa sebelum pengumpulan
-
-- [x] Kode sumber dan README di repositori
-- [x] Berkas SQL (`database/`)
-- [ ] Lembar pengujian terisi lengkap beserta screenshot
-- [ ] Laporan PDF final
-- [x] Video demo diunggah
-- [ ] Setiap anggota memiliki commit di repositori
